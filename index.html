@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jado stor | للعقارات</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ألوان الهوية: غيّرها هنا لتطابق ألوان شعارك (قيم R G B) */
+:root{--brand:201 162 39;--dark:29 30 35;--paper:250 247 240}
+body{font-family:Cairo,sans-serif}
+section{scroll-margin-top:72px}
+.frame{outline:1px solid rgb(var(--brand)/.45);outline-offset:-12px}
+</style>
+<script>
+tailwind.config={theme:{extend:{colors:{brand:'rgb(var(--brand) / <alpha-value>)',dark:'rgb(var(--dark) / <alpha-value>)',paper:'rgb(var(--paper) / <alpha-value>)'}}}}
+</script>
+</head>
+<body class="bg-paper text-dark">
+
+<header class="sticky top-0 z-40 bg-dark text-white border-b border-brand/50">
+  <div class="max-w-6xl mx-auto px-4 h-[72px] flex items-center justify-between gap-3">
+    <a href="#home" class="flex items-center gap-2 font-extrabold text-brand">
+      <img src="logo.png" alt="" class="h-11" onerror="this.remove()"><span dir="ltr">jado stor</span>
+    </a>
+    <nav id="nav" class="hidden md:flex absolute md:static top-[72px] inset-x-0 bg-dark p-4 md:p-0 flex-col md:flex-row gap-5 text-sm">
+      <a href="#home" class="hover:text-brand">الرئيسية</a>
+      <a href="#properties" class="hover:text-brand">عقاراتنا</a>
+      <a href="#services" class="hover:text-brand">خدماتنا</a>
+      <a href="#about" class="hover:text-brand">عن الشركة</a>
+      <a href="#contact" class="hover:text-brand">تواصل معنا</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href="#contact" class="bg-brand text-dark font-bold text-sm rounded-md px-4 py-2">احجز معاينة</a>
+      <button id="menu" class="md:hidden text-2xl px-2" aria-label="القائمة" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<section id="home" class="relative bg-dark text-white overflow-hidden">
+  <div id="heroArt" class="absolute inset-0 opacity-40"></div>
+  <div class="relative max-w-6xl mx-auto px-4 pt-20 pb-28">
+    <h1 class="text-4xl md:text-6xl font-extrabold leading-snug">اكتشف منزل أحلامك<br><span class="text-brand">في مدينتك</span></h1>
+    <p class="mt-4 max-w-md text-lg">عقارات مختارة في الخرطوم وأمدرمان ومدني وربك وكوستي.</p>
+  </div>
+</section>
+
+<div class="relative max-w-5xl mx-auto px-4 -mt-14">
+  <div class="bg-white rounded-xl shadow-xl p-4">
+    <div id="tabs" class="flex gap-6 border-b mb-4 font-bold">
+      <button data-deal="شراء" class="pb-2 border-b-2 border-brand">شراء</button>
+      <button data-deal="إيجار" class="pb-2 border-b-2 border-transparent">إيجار</button>
+      <button data-deal="استثمار" class="pb-2 border-b-2 border-transparent">استثمار</button>
+    </div>
+    <div class="grid gap-3 md:grid-cols-4">
+      <select id="city" aria-label="المدينة" class="border rounded-md p-3 bg-white"><option value="">كل المدن</option></select>
+      <select id="type" aria-label="نوع العقار" class="border rounded-md p-3 bg-white"><option value="">كل الأنواع</option><option>منزل</option><option>شقة</option><option>فيلا</option></select>
+      <select id="rooms" aria-label="عدد الغرف" class="border rounded-md p-3 bg-white"><option value="0">أي عدد غرف</option><option value="3">3 غرف فأكثر</option><option value="4">4 غرف فأكثر</option><option value="5">5 غرف فأكثر</option></select>
+      <input id="q" type="search" placeholder="ابحث باسم العقار" class="border rounded-md p-3">
+    </div>
+  </div>
+</div>
+
+<section id="properties" class="max-w-5xl mx-auto px-4 py-16">
+  <h2 class="text-3xl font-extrabold text-center">أحدث العقارات المميزة</h2>
+  <div class="w-12 h-1 bg-brand mx-auto mt-3 mb-10"></div>
+  <div id="cards" class="grid gap-6 md:grid-cols-2"></div>
+  <p id="empty" class="hidden text-center py-10">لا توجد عقارات بهذه المواصفات. غيّر المدينة أو نوع العملية.</p>
+</section>
+
+<section id="services" class="max-w-5xl mx-auto px-4 pb-16">
+  <h2 class="text-3xl font-extrabold text-center">خدماتنا العقارية</h2>
+  <div class="w-12 h-1 bg-brand mx-auto mt-3 mb-10"></div>
+  <div id="svc" class="grid gap-4 md:grid-cols-2"></div>
+</section>
+
+<section id="about" class="bg-dark text-white frame py-14">
+  <div class="max-w-4xl mx-auto px-4 grid grid-cols-3 text-center gap-3">
+    <div><b class="block text-4xl text-brand">5</b>مدن نخدمها</div>
+    <div><b class="block text-4xl text-brand">4</b>خدمات عقارية</div>
+    <div><b class="block text-4xl text-brand">مجاناً</b>الاستشارة الأولى</div>
+  </div>
+</section>
+
+<section id="contact" class="max-w-5xl mx-auto px-4 py-16">
+  <form id="form" class="bg-dark text-white frame rounded-xl p-8 md:p-12 text-center">
+    <h2 class="text-2xl md:text-3xl font-extrabold">هل تبحث عن عقارك المثالي؟<br>احصل على استشارة عقارية مجانية</h2>
+    <div class="grid gap-3 md:grid-cols-3 mt-8 text-dark">
+      <input id="name" required placeholder="الاسم الكامل" class="rounded-md p-3">
+      <input id="phone" required type="tel" placeholder="رقم الهاتف" class="rounded-md p-3">
+      <select id="prop" aria-label="العقار" class="rounded-md p-3 bg-white"><option value="">استشارة عامة</option></select>
+    </div>
+    <button class="mt-5 bg-brand text-dark font-bold rounded-md px-8 py-3">أرسل الطلب عبر واتساب</button>
+  </form>
+</section>
+
+<footer class="bg-dark text-white border-t-4 border-brand">
+  <div class="max-w-5xl mx-auto px-4 py-10 grid gap-8 md:grid-cols-3 text-sm">
+    <div><img src="logo.png" alt="" class="h-14 mb-2" onerror="this.remove()"><b class="text-brand text-lg">jado stor</b><p>عقارات في السودان.</p></div>
+    <div><b class="text-brand">مناطقنا</b><p>الخرطوم، أمدرمان، مدني، ربك، كوستي</p></div>
+    <div><b class="text-brand">تواصل معنا</b>
+      <p>jado: <a href="tel:+249966015577" dir="ltr">0966015577</a></p>
+      <p><a href="https://wa.me/249966015577" class="underline">راسلنا على واتساب</a></p></div>
+  </div>
+  <p class="text-center text-xs border-t border-white/10 py-4">جميع الحقوق محفوظة © jado stor 2026</p>
+</footer>
+
+<script>
+const PHONE='249966015577';
+/* عدّل العقارات هنا. لإضافة صورة حقيقية ضع اسم ملفها في img */
+const P=[
+ {name:'Johnson',city:'الخرطوم',type:'منزل',deal:'شراء',area:400,rooms:5,baths:3,price:'السعر عند التواصل',tag:'مميز',img:''},
+ {name:'منزل أمدرمان (نموذج)',city:'امدرمان',type:'منزل',deal:'شراء',area:300,rooms:4,baths:2,price:'السعر عند التواصل',tag:'نموذج',img:''},
+ {name:'شقة مدني (نموذج)',city:'مدني',type:'شقة',deal:'إيجار',area:150,rooms:3,baths:2,price:'السعر عند التواصل',tag:'نموذج',img:''},
+ {name:'فيلا كوستي (نموذج)',city:'كوستي',type:'فيلا',deal:'استثمار',area:500,rooms:5,baths:4,price:'السعر عند التواصل',tag:'نموذج',img:''}
+];
+const $=id=>document.getElementById(id);
+const art=`<svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" class="w-full h-full" style="background:rgb(var(--dark))">
+<g fill="rgb(var(--brand))"><rect x="60" y="60" width="180" height="55" opacity=".7"/><rect x="100" y="115" width="240" height="60" opacity=".45"/><rect x="55" y="52" width="192" height="8"/><rect x="95" y="108" width="252" height="8"/></g>
+<g fill="#fff" opacity=".8"><rect x="80" y="70" width="60" height="32"/><rect x="155" y="70" width="65" height="32"/><rect x="125" y="128" width="90" height="47"/><rect x="240" y="128" width="75" height="30"/></g>
+<rect y="175" width="400" height="45" fill="#3b7f91"/></svg>`;
+$('heroArt').innerHTML=art;
+['الخرطوم','ربك','امدرمان','مدني','كوستي'].forEach(c=>$('city').add(new Option(c,c)));
+P.forEach(p=>$('prop').add(new Option(p.name,p.name)));
+let deal='';
+function render(){
+  const list=P.filter(p=>(!deal||p.deal===deal)&&(!$('city').value||p.city===$('city').value)&&(!$('type').value||p.type===$('type').value)&&p.rooms>=+$('rooms').value&&p.name.toLowerCase().includes($('q').value.trim().toLowerCase()));
+  $('cards').innerHTML=list.map(p=>`<article class="bg-white rounded-xl overflow-hidden border shadow-sm">
+  <div class="relative h-52">${p.img?`<img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover">`:art}<span class="absolute top-3 right-3 bg-brand text-xs font-bold rounded-full px-3 py-1">${p.tag}</span></div>
+  <div class="p-5"><h3 class="font-bold text-lg">${p.name} - ${p.city}</h3><p class="text-brand font-extrabold text-xl my-2">${p.price}</p>
+  <p class="flex gap-5 text-sm mb-4"><span>${p.rooms} غرف</span><span>${p.baths} حمامات</span><span>${p.area} م²</span></p>
+  <button data-book="${p.name}" class="w-full border border-brand rounded-md py-2 font-bold hover:bg-brand">احجز معاينة الآن</button></div></article>`).join('');
+  $('empty').classList.toggle('hidden',list.length>0);
+}
+['city','type','rooms','q'].forEach(i=>$(i).addEventListener('input',render));
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  deal=deal===b.dataset.deal?'':b.dataset.deal;
+  [...$('tabs').children].forEach(t=>{const on=t.dataset.deal===deal;t.classList.toggle('border-brand',on);t.classList.toggle('border-transparent',!on)});render()};
+/* تظهر كل العقارات عند فتح الصفحة */
+[...$('tabs').children].forEach(t=>t.classList.replace('border-brand','border-transparent'));
+$('cards').onclick=e=>{const b=e.target.closest('[data-book]');if(!b)return;$('prop').value=b.dataset.book;$('contact').scrollIntoView();$('name').focus({preventScroll:true})};
+$('form').onsubmit=e=>{e.preventDefault();
+  const m=`السلام عليكم، أنا ${$('name').value}\nرقمي: ${$('phone').value}\nالطلب: ${$('prop').value||'استشارة عامة'}`;
+  location.href=`https://wa.me/${PHONE}?text=${encodeURIComponent(m)}`};
+$('menu').onclick=()=>{const h=$('nav').classList.toggle('hidden');$('nav').classList.toggle('flex',!h);$('menu').setAttribute('aria-expanded',!h)};
+$('nav').onclick=()=>{if(innerWidth<768){$('nav').classList.add('hidden');$('nav').classList.remove('flex')}};
+[['بيع وشراء','نسهّل عليك عمليات البيع وشراء العقار.'],['استثمار عقاري','فرص استثمارية مدروسة تناسب ميزانيتك.'],['إدارة أملاك','متابعة وصيانة عقاراتك.'],['استشارات','رأي واضح قبل اتخاذ قرارك.']]
+.forEach(([t,d])=>$('svc').innerHTML+=`<div class="bg-white border rounded-xl p-6 border-r-4 border-r-brand"><h3 class="font-bold text-lg">${t}</h3><p class="text-sm mt-1">${d}</p></div>`);
+render();
+</script>
+</body>
+</html>
